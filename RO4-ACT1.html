@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>CSS Lightbox Image Gallery</title>
+    <style>
+        body {
+            background-image: url('img/jinx.jpeg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            backdrop-filter: blur(3px);
+            color: #ff007f; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 800px; 
+        }
+        
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid #ccc;
+            transition: border-color 0.3s;
+        }
+        
+        .gallery img:hover {
+            border-color: #ff007f; 
+        }
+        
+        /* Lightbox overlay */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            text-align: center;
+            padding-top: 50px;
+            z-index: 1000;
+        }
+        
+        /* Show when targeted */
+        .lightbox:target {
+            display: block;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 5px solid #ff007f; 
+        }
+        
+        .lightbox a {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #ff007f;
+            font-size: 40px;
+            text-decoration: none;
+        }
+        
+        .lightbox .caption {
+            color: #00ffff;
+            margin-top: 20px;
+            font-size: 18px;
+            text-shadow: 0 0 8px #00ffff; 
+            border-top: 1px solid #1175D4; 
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        h1 {
+            font-size: 2.6rem;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px #ff007f;
+        }
+        
+       
+    </style>
+</head>
+<body>
+    <div> 
+        <h1>MY TOP 4 FAVORITE ARCANE CHARACTERS</h1>
+        <div class="gallery" id="gallery">
+            <a href="#lightbox1"><img src="img/powder.jpg" alt="jinx"></a>
+            <a href="#lightbox2"><img src="img/vi.jpg" alt="vi"></a>
+            <a href="#lightbox3"><img src="img/cait.jpg" alt="cait"></a>
+            <a href="#lightbox4"><img src="img/vik.jpg" alt="ekko"></a>
+        </div>
+        
+        
+        <div class="lightbox" id="lightbox1">
+            <a href="#gallery">&times;</a>
+            <img src="img/powder.jpg" alt="jinx">
+            <div class="caption">Jinx (born as Powder) is a notorious Zaunite criminal and one of the two lead characters of the animated series Arcane, alongside her older sister Vi. When their parents were killed by Enforcers, Powder and Vi were adopted by Vander Vander, who let them take up thievery jobs with their adopted siblings Claggor Claggor and Mylo Mylo. However, when Powder accidentally murdered Claggor, Mylo and Vander, Vi abandoned her to Silco Silco, who adopted Powder and molded her into becoming Jinx to enforce the formation of Zaun. Jinx delivered the Hextech Gemstone to Silco for them to use against Piltover, but her loyalties wavered when Vi returned to her life with Caitlyn Kiramman Caitlyn Kiramman in tow. After following Vi and Caitlyn out of Zaun, Jinx confronted them before fighting Ekko Ekko, which ended in Jinx being critically wounded and having her body infused with Shimmer to save her life. Wishing to confront her issues, Jinx kidnapped Vi, Caitlyn and Silco in a tense confrontation that resulted in Jinx accidentally killing Silco and using Fishbones to bomb the Piltover Council. </div>
+        </div>
+        
+       
+        <div class="lightbox" id="lightbox2">
+            <a href="#gallery">&times;</a>
+            <img src="img/vi.jpg" alt="vi">
+            <div class="caption">Violet (commonly known as Vi) is one of the two main protagonists in Arcane alongside her younger sister, Jinx.
+
+When their parents were killed by Enforcers, Vi and Powder were adopted by Vander, who let them take up thievery jobs with their adopted siblings Claggor and Mylo. However, a mission to rescue Vander goes wrong when Powder murders him, Claggor and Mylo, causing Vi to abandon Powder and get sent to Stillwater Hold to be imprisoned. Years later, she was freed by Caitlyn Kiramman to help her hunt down the Hextech Gemstone and bring Silco to justice. On their mission in Zaun, Vi and Caitlyn personally confronted Silco and Jinx until they were captured by the Firelights led by Ekko. After losing the Gemstone and failing to convince the Piltover Council, Vi teamed up with Jayce Talis to shut down Silco’s Shimmer factories before ultimately being kidnapped by Jinx and failing to convince her sister from declaring war against Piltover.</div>
+        </div>
+        
+        <div class="lightbox" id="lightbox3">
+            <a href="#gallery">&times;</a>
+            <img src="img/cait.jpg" alt="cait">
+            <div class="caption">Caitlyn Kiramman is a main character of Arcane. She is the skilled, determined, and justice-seeking daughter of Cassandra and Tobias Kiramman, and therefore a member of the wealthy and influential House Kiramman. Caitlyn dedicated herself to uncovering Silco's empire in the undercity with the help of Vi. During the first act of Season 2, she gets overwhelmed by her hatred of Jinx for killing her mother, compared to her original goal of helping the people of the undercity.
+
+</div>
+        </div>
+        
+        
+        <div class="lightbox" id="lightbox4">
+            <a href="#gallery">&times;</a>
+            <img src="img/vik.jpg" alt="ekko">
+            <div class="caption">Viktor (also known as the Herald or the Machine Herald) was a main character of Arcane. Ingenious and courageous, he came from the Undercity to become an inventor and created Hextech alongside his partner, Jayce Talis. As his health worsens he struggles with a desperation to find cure by using Shimmer and studying the Hexcore, which eventually causes him to become the Machine Herald and lead a cult. </div>
+        </div>
+    </div>
+</body>
+</html>
